@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mothercare Shop Manager</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warn: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    header h1 { font-size: 1.05rem; font-weight: 600; }
+    header button {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .nav {
+      display: flex;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      position: sticky;
+      top: 52px;
+      z-index: 15;
+    }
+    .nav button {
+      flex: 1;
+      min-width: 90px;
+      padding: 12px 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+    .nav button.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+    .card h2 { font-size: 1rem; margin-bottom: 12px; color: var(--primary-dark); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); }
+    .kpi .value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .kpi.accent .value { color: var(--primary); }
+    .kpi.danger .value { color: var(--danger); }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    button.btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      width: 100%;
+    }
+    button.btn:hover { background: var(--primary-dark); }
+    button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .badge.ok { background: #dcfce7; color: var(--success); }
+    .badge.low { background: #fee2e2; color: var(--danger); }
+    .hidden { display: none !important; }
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      z-index: 60;
+      display: none;
+    }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+    .filters > div { flex: 1; min-width: 140px; }
+
+    /* PIN Lock Screen */
+    #pinOverlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+    #pinBox {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    #pinBox h2 { color: var(--primary-dark); margin-bottom: 6px; font-size: 1.25rem; }
+    #pinBox p { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
+    #pinInput { text-align: center; font-size: 1.2rem; letter-spacing: 6px; }
+    #pinError { color: var(--danger); font-size: 0.82rem; margin-top: 10px; min-height: 18px; }
+  </style>
+</head>
+<body>
+
+<!-- Launch PIN Screen -->
+<div id="pinOverlay">
+  <div id="pinBox">
+    <h2>Mothercare Shop</h2>
+    <p>Enter your access PIN to continue</p>
+    <form onsubmit="unlockApp(event)">
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="••••" required autofocus />
+      <button class="btn" id="btnUnlock" type="submit">Unlock App</button>
+    </form>
+    <div id="pinError"></div>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="appShell" class="hidden">
+  <header>
+    <h1>Mothercare Shop</h1>
+    <button onclick="lockApp()">Lock</button>
+  </header>
+
+  <div class="nav">
+    <button class="active" data-tab="dashboard" onclick="switchTab('dashboard')">Dashboard</button>
+    <button data-tab="sale" onclick="switchTab('sale')">New Sale</button>
+    <button data-tab="purchase" onclick="switchTab('purchase')">Purchase</button>
+    <button data-tab="adjust" onclick="switchTab('adjust')">Stock Adj</button>
+    <button data-tab="inventory" onclick="switchTab('inventory')">Inventory</button>
+  </div>
+
+  <div class="container">
+    <!-- Dashboard Tab -->
+    <section id="tab-dashboard">
+      <div class="card">
+        <div class="filters">
+          <div>
+            <label>Start Date</label>
+            <input type="date" id="filterStart" />
+          </div>
+          <div>
+            <label>End Date</label>
+            <input type="date" id="filterEnd" />
+          </div>
+          <div>
+            <button class="btn" onclick="loadData()" style="margin-bottom:12px;">Apply Filter</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-bottom:16px;">
+        <div class="kpi accent"><div class="label">Revenue</div><div class="value" id="kpiRevenue">GH₵0.00</div></div>
+        <div class="kpi"><div class="label">COGS (Avg Cost)</div><div class="value" id="kpiCogs">GH₵0.00</div></div>
+        <div class="kpi accent"><div class="label">Gross Profit</div><div class="value" id="kpiProfit">GH₵0.00</div></div>
+        <div class="kpi"><div class="label">Gross Margin</div><div class="value" id="kpiMargin">0.0%</div></div>
+        <div class="kpi"><div class="label">Purchase Spend</div><div class="value" id="kpiSpend">GH₵0.00</div></div>
+        <div class="kpi"><div class="label">Units Sold</div><div class="value" id="kpiUnits">0</div></div>
+        <div class="kpi"><div class="label">SKUs Tracked</div><div class="value" id="kpiSkus">0</div></div>
+        <div class="kpi danger"><div class="label">Low Stock</div><div class="value" id="kpiLow">0</div></div>
+      </div>
+
+      <div class="card">
+        <h2>Payment Method Breakdown</h2>
+        <div class="grid">
+          <div class="kpi"><div class="label">Cash</div><div class="value" id="payCash">GH₵0.00</div></div>
+          <div class="kpi"><div class="label">MoMo</div><div class="value" id="payMoMo">GH₵0.00</div></div>
+          <div class="kpi"><div class="label">Card</div><div class="value" id="payCard">GH₵0.00</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Low Stock Alerts</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>SKU</th><th>Item</th><th>Stock</th><th>Reorder At</th></tr></thead>
+            <tbody id="lowStockBody"><tr><td colspan="4">All stocked up.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sale Tab -->
+    <section id="tab-sale" class="hidden">
+      <div class="card">
+        <h2>Record Sale</h2>
+        <form onsubmit="submitSale(event)">
+          <div class="row">
+            <div><label>Date</label><input type="date" id="sDate" required /></div>
+            <div><label>Product</label><select id="sSku" onchange="fillSalePrice()" required></select></div>
+          </div>
+          <div class="row">
+            <div><label>Qty Sold</label><input type="number" id="sQty" min="1" value="1" required /></div>
+            <div><label>Unit Price (GH₵)</label><input type="number" id="sPrice" step="0.01" required /></div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Payment Method</label>
+              <select id="sPay">
+                <option>MoMo</option>
+                <option>Cash</option>
+                <option>Card</option>
+              </select>
+            </div>
+            <div><label>Cashier / Recorded By</label><input id="sBy" value="Cashier" /></div>
+          </div>
+          <label>Notes</label>
+          <input id="sNotes" placeholder="Optional customer or receipt note" />
+          <button class="btn" id="btnSale" type="submit">Save Sale</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Purchase Tab -->
+    <section id="tab-purchase" class="hidden">
+      <div class="card">
+        <h2>Record Purchase (Restock)</h2>
+        <form onsubmit="submitPurchase(event)">
+          <div class="row">
+            <div><label>Date</label><input type="date" id="pDate" required /></div>
+            <div><label>Product</label><select id="pSku" onchange="fillPurchaseCost()" required></select></div>
+          </div>
+          <div class="row">
+            <div><label>Qty Bought</label><input type="number" id="pQty" min="1" value="1" required /></div>
+            <div><label>Unit Cost (GH₵)</label><input type="number" id="pCost" step="0.01" required /></div>
+          </div>
+          <div class="row">
+            <div><label>Supplier</label><input id="pSupplier" required placeholder="Supplier name" /></div>
+            <div><label>Expiry Date (Optional)</label><input type="date" id="pExpiry" /></div>
+          </div>
+          <button class="btn" id="btnPurchase" type="submit">Save Purchase</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Stock Adjustment Tab -->
+    <section id="tab-adjust" class="hidden">
+      <div class="card">
+        <h2>Stock Adjustment / Stock Take</h2>
+        <form onsubmit="submitAdjustment(event)">
+          <div class="row">
+            <div><label>Date</label><input type="date" id="aDate" required /></div>
+            <div><label>Product</label><select id="aSku" required></select></div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Adjustment Type</label>
+              <select id="aType">
+                <option>Stock Take Adjustment</option>
+                <option>Damaged/Expired</option>
+                <option>Customer Return</option>
+                <option>Opening Stock</option>
+              </select>
+            </div>
+            <div><label>Qty Change (+ in / - out)</label><input type="number" id="aQty" required placeholder="e.g. -2 or +5" /></div>
+          </div>
+          <div class="row">
+            <div><label>Reference ID</label><input id="aRef" placeholder="e.g. ST-2026-12" /></div>
+            <div><label>Unit Cost Override (optional)</label><input type="number" id="aCost" step="0.01" placeholder="Defaults to avg cost" /></div>
+          </div>
+          <label>Notes</label>
+          <input id="aNotes" placeholder="Reason for adjustment" />
+          <button class="btn" id="btnAdjust" type="submit">Save Adjustment</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Inventory Tab -->
+    <section id="tab-inventory" class="hidden">
+      <div class="card">
+        <h2>Current Inventory</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>SKU</th><th>Item</th><th>Variant</th><th>Avg Cost</th><th>Sell Price</th><th>Stock</th><th>Status</th></tr>
+            </thead>
+            <tbody id="invBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Recent Stock Transactions</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Date</th><th>SKU</th><th>Type</th><th>Qty</th><th>Unit Cost</th><th>Run Qty</th><th>Avg Cost</th></tr>
+            </thead>
+            <tbody id="txnBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BETWEEN THE QUOTES BELOW:
+  const API_URL = https://script.google.com/macros/s/AKfycbzG-yzaFWWPNUTsc1HO12Givi_NTnziVSkw71ZIG5LymlEExXklbIuJx0qfbybuJSA7/exec;
+
+  let PIN = sessionStorage.getItem('mc_pin') || '';
+  let STATE = { products: [], dashboard: null, transactions: [] };
+
+  const todayStr = () => new Date().toISOString().split('T')[0];
+  const monthStartStr = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+  };
+  const fmt = (n) => 'GH₵' + Number(n || 0).toLocaleString('en-GH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => (t.style.display = 'none'), 3000);
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    ['dashboard', 'sale', 'purchase', 'adjust', 'inventory'].forEach(id => {
+      document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
+    });
+  }
+
+  async function unlockApp(e) {
+    if (e) e.preventDefault();
+    const enteredPin = document.getElementById('pinInput').value.trim();
+    const errEl = document.getElementById('pinError');
+    const btn = document.getElementById('btnUnlock');
+
+    if (!API_URL || API_URL.includes('PASTE_YOUR_WEB_APP_URL_HERE')) {
+      errEl.textContent = 'Web App URL is not set in index.html yet.';
+      return;
+    }
+
+    errEl.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Checking...';
+
+    PIN = enteredPin;
+    const ok = await loadData(true);
+
+    btn.disabled = false;
+    btn.textContent = 'Unlock App';
+
+    if (ok) {
+      sessionStorage.setItem('mc_pin', PIN);
+      document.getElementById('pinOverlay').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+    } else {
+      PIN = '';
+      errEl.textContent = 'Invalid PIN or connection error.';
+    }
+  }
+
+  function lockApp() {
+    PIN = '';
+    sessionStorage.removeItem('mc_pin');
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinError').textContent = '';
+    document.getElementById('appShell').classList.add('hidden');
+    document.getElementById('pinOverlay').classList.remove('hidden');
+  }
+
+  async function loadData(silent = false) {
+    const start = document.getElementById('filterStart').value;
+    const end = document.getElementById('filterEnd').value;
+    const qs = `?action=getBootstrap&pin=${encodeURIComponent(PIN)}&startDate=${encodeURIComponent(start)}&endDate=${encodeURIComponent(end)}`;
+
+    try {
+      const res = await fetch(API_URL + qs);
+      const data = await res.json();
+      if (!data.ok) {
+        if (!silent) showToast(data.error || 'Failed to load data');
+        return false;
+      }
+      STATE = data;
+      renderAll();
+      return true;
+    } catch (err) {
+      if (!silent) showToast('Connection error: ' + err.message);
+      return false;
+    }
+  }
+
+  function renderAll() {
+    const d = STATE.dashboard;
+    if (d) {
+      document.getElementById('kpiRevenue').textContent = fmt(d.revenue);
+      document.getElementById('kpiCogs').textContent = fmt(d.cogs);
+      document.getElementById('kpiProfit').textContent = fmt(d.grossProfit);
+      document.getElementById('kpiMargin').textContent = (d.grossMargin || 0).toFixed(1) + '%';
+      document.getElementById('kpiSpend').textContent = fmt(d.purchaseSpend);
+      document.getElementById('kpiUnits').textContent = d.unitsSold;
+      document.getElementById('kpiSkus').textContent = d.totalSkus;
+      document.getElementById('kpiLow').textContent = d.lowStockCount;
+
+      document.getElementById('payCash').textContent = fmt(d.payments.Cash);
+      document.getElementById('payMoMo').textContent = fmt(d.payments.MoMo);
+      document.getElementById('payCard').textContent = fmt(d.payments.Card);
+
+      const lowBody = document.getElementById('lowStockBody');
+      lowBody.innerHTML = d.lowStockItems.length
+        ? d.lowStockItems.map(p => `<tr><td>${p.sku}</td><td>${p.name}</td><td>${p.currentStock}</td><td>${p.reorderLevel}</td></tr>`).join('')
+        : '<tr><td colspan="4">All items above reorder level.</td></tr>';
+    }
+
+    const opts = STATE.products.map(p => `<option value="${p.sku}">${p.sku} — ${p.name} (${p.variant}) [Stock: ${p.currentStock}]</option>`).join('');
+    ['sSku', 'pSku', 'aSku'].forEach(id => {
+      const el = document.getElementById(id);
+      const prev = el.value;
+      el.innerHTML = opts;
+      if (prev) el.value = prev;
+    });
+    fillSalePrice();
+    fillPurchaseCost();
+
+    document.getElementById('invBody').innerHTML = STATE.products.map(p => `
+      <tr>
+        <td>${p.sku}</td>
+        <td>${p.name}</td>
+        <td>${p.variant}</td>
+        <td>${fmt(p.currentAvgCost)}</td>
+        <td>${fmt(p.sellingPrice)}</td>
+        <td><strong>${p.currentStock}</strong></td>
+        <td><span class="badge ${p.status === 'Low Stock' ? 'low' : 'ok'}">${p.status}</span></td>
+      </tr>
+    `).join('');
+
+    document.getElementById('txnBody').innerHTML = (STATE.transactions || []).map(t => `
+      <tr>
+        <td>${t['Transaction ID'] || ''}</td>
+        <td>${t['Date'] || ''}</td>
+        <td>${t['SKU'] || ''}</td>
+        <td>${t['Transaction Type'] || ''}</td>
+        <td>${t['Qty Change'] ?? ''}</td>
+        <td>${fmt(t['Unit Cost'])}</td>
+        <td>${t['Running Qty'] ?? ''}</td>
+        <td>${fmt(t['Running Avg Cost'])}</td>
+      </tr>
+    `).join('');
+  }
+
+  function fillSalePrice() {
+    const sku = document.getElementById('sSku').value;
+    const p = STATE.products.find(x => x.sku === sku);
+    if (p) document.getElementById('sPrice').value = p.sellingPrice;
+  }
+
+  function fillPurchaseCost() {
+    const sku = document.getElementById('pSku').value;
+    const p = STATE.products.find(x => x.sku === sku);
+    if (p) document.getElementById('pCost').value = p.currentAvgCost || p.unitCost;
+  }
+
+  async function postAction(action, payload, btnId) {
+    const btn = document.getElementById(btnId);
+    btn.disabled = true;
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ pin: PIN, action, payload })
+      });
+      const data = await res.json();
+      if (!data.ok) return showToast(data.error || 'Action failed');
+      showToast(data.message || 'Saved!');
+      await loadData();
+      return true;
+    } catch (err) {
+      showToast('Error: ' + err.message);
+      return false;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function submitSale(e) {
+    e.preventDefault();
+    const ok = await postAction('recordSale', {
+      date: document.getElementById('sDate').value,
+      sku: document.getElementById('sSku').value,
+      qty: Number(document.getElementById('sQty').value),
+      unitPrice: Number(document.getElementById('sPrice').value),
+      paymentMethod: document.getElementById('sPay').value,
+      recordedBy: document.getElementById('sBy').value,
+      notes: document.getElementById('sNotes').value
+    }, 'btnSale');
+    if (ok) { document.getElementById('sQty').value = 1; document.getElementById('sNotes').value = ''; }
+  }
+
+  async function submitPurchase(e) {
+    e.preventDefault();
+    const ok = await postAction('recordPurchase', {
+      date: document.getElementById('pDate').value,
+      sku: document.getElementById('pSku').value,
+      qty: Number(document.getElementById('pQty').value),
+      unitCost: Number(document.getElementById('pCost').value),
+      supplier: document.getElementById('pSupplier').value,
+      expiryDate: document.getElementById('pExpiry').value
+    }, 'btnPurchase');
+    if (ok) { document.getElementById('pQty').value = 1; document.getElementById('pExpiry').value = ''; }
+  }
+
+  async function submitAdjustment(e) {
+    e.preventDefault();
+    const ok = await postAction('recordAdjustment', {
+      date: document.getElementById('aDate').value,
+      sku: document.getElementById('aSku').value,
+      type: document.getElementById('aType').value,
+      qtyChange: Number(document.getElementById('aQty').value),
+      referenceId: document.getElementById('aRef').value,
+      unitCost: document.getElementById('aCost').value,
+      notes: document.getElementById('aNotes').value
+    }, 'btnAdjust');
+    if (ok) {
+      document.getElementById('aQty').value = '';
+      document.getElementById('aRef').value = '';
+      document.getElementById('aCost').value = '';
+      document.getElementById('aNotes').value = '';
+    }
+  }
+
+  // Init defaults
+  document.getElementById('filterStart').value = monthStartStr();
+  document.getElementById('filterEnd').value = todayStr();
+  ['sDate', 'pDate', 'aDate'].forEach(id => document.getElementById(id).value = todayStr());
+
+  // Auto-unlock if already logged in this session
+  if (PIN && API_URL && !API_URL.includes('PASTE_YOUR_WEB_APP_URL_HERE')) {
+    document.getElementById('pinInput').value = PIN;
+    unlockApp();
+  }
+</script>
+</body>
+</html>
