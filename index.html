@@ -8,6 +8,7 @@
     :root {
       --primary: #0f766e;
       --primary-dark: #115e59;
+      --accent-soft: #ccfbf1;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -22,12 +23,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 40px;
+      padding-bottom: 48px;
     }
     header {
       background: var(--primary);
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -35,194 +36,144 @@
       top: 0;
       z-index: 20;
     }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      width: 34px; height: 34px; border-radius: 8px;
+      object-fit: cover; background: #fff; display: none;
+    }
     header h1 { font-size: 1.05rem; font-weight: 600; }
+    .header-actions { display: flex; gap: 8px; }
     header button {
       background: rgba(255,255,255,0.18);
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.85rem;
+      color: #fff; border: none; padding: 6px 11px;
+      border-radius: 6px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
     }
     .nav {
-      display: flex;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
-      position: sticky;
-      top: 52px;
-      z-index: 15;
+      display: flex; background: #fff; border-bottom: 1px solid var(--border);
+      overflow-x: auto; position: sticky; top: 58px; z-index: 15;
     }
     .nav button {
-      flex: 1;
-      min-width: 90px;
-      padding: 12px 10px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.85rem;
-      border-bottom: 3px solid transparent;
-      cursor: pointer;
+      flex: 1; min-width: 86px; padding: 12px 10px; border: none;
+      background: transparent; color: var(--muted); font-weight: 600;
+      font-size: 0.84rem; border-bottom: 3px solid transparent; cursor: pointer;
     }
-    .nav button.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .nav button.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .container { max-width: 1040px; margin: 0 auto; padding: 16px; }
     .card {
-      background: var(--card);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      background: var(--card); border-radius: 10px; padding: 16px;
+      margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
       border: 1px solid var(--border);
     }
-    .card h2 { font-size: 1rem; margin-bottom: 12px; color: var(--primary-dark); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-    }
-    .kpi {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-    }
-    .kpi .label { font-size: 0.78rem; color: var(--muted); }
-    .kpi .value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .card h2 { font-size: 1rem; color: var(--primary-dark); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; }
+    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .kpi .label { font-size: 0.76rem; color: var(--muted); }
+    .kpi .value { font-size: 1.2rem; font-weight: 700; margin-top: 4px; }
     .kpi.accent .value { color: var(--primary); }
     .kpi.danger .value { color: var(--danger); }
-    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.92rem;
-      background: #fff;
-      margin-bottom: 12px;
+    label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.9rem; background: #fff; margin-bottom: 10px;
     }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     button.btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 11px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      width: 100%;
+      background: var(--primary); color: #fff; border: none; padding: 10px 14px;
+      border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
     }
     button.btn:hover { background: var(--primary-dark); }
-    button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    button.btn.secondary { background: #e2e8f0; color: var(--text); }
+    button.btn.small { padding: 6px 10px; font-size: 0.78rem; }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
     th { background: #f8fafc; color: var(--muted); font-weight: 600; }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
     .badge.ok { background: #dcfce7; color: var(--success); }
     .badge.low { background: #fee2e2; color: var(--danger); }
+    .badge.warn { background: #fef3c7; color: var(--warn); }
     .hidden { display: none !important; }
-    #toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      z-index: 60;
-      display: none;
+    .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 0.85rem; }
+    .check-row input { width: auto; margin: 0; }
+    .swatches { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 16px; }
+    .swatch {
+      display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+      border: 2px solid var(--border); border-radius: 8px; cursor: pointer;
+      font-size: 0.84rem; font-weight: 600; background: #fff;
     }
-    .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
-    .filters > div { flex: 1; min-width: 140px; }
-
-    /* PIN Lock Screen */
+    .swatch.active { border-color: var(--primary); background: var(--accent-soft); }
+    .dot { width: 16px; height: 16px; border-radius: 50%; }
+    .logo-preview { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); margin-bottom: 10px; display: none; }
     #pinOverlay {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 20px;
+      position: fixed; inset: 0; background: var(--bg); display: flex;
+      align-items: center; justify-content: center; z-index: 50; padding: 20px;
     }
     #pinBox {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px 24px;
-      width: 100%;
-      max-width: 340px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 26px 22px; width: 100%; max-width: 340px; text-align: center;
       box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-      text-align: center;
     }
-    #pinBox h2 { color: var(--primary-dark); margin-bottom: 6px; font-size: 1.25rem; }
-    #pinBox p { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
+    #pinBox img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; margin: 0 auto 10px; display: none; }
     #pinInput { text-align: center; font-size: 1.2rem; letter-spacing: 6px; }
-    #pinError { color: var(--danger); font-size: 0.82rem; margin-top: 10px; min-height: 18px; }
+    #pinError { color: var(--danger); font-size: 0.82rem; margin-top: 8px; min-height: 18px; }
+    #toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 8px;
+      font-size: 0.86rem; z-index: 70; display: none;
+    }
+    @media print {
+      header, .nav, .card-head button, #toast { display: none !important; }
+      body { background: #fff; padding-bottom: 0; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
   </style>
 </head>
 <body>
 
-<!-- Launch PIN Screen -->
 <div id="pinOverlay">
   <div id="pinBox">
-    <h2>Mothercare Shop</h2>
-    <p>Enter your access PIN to continue</p>
+    <img id="pinLogo" alt="Logo" />
+    <h2 id="pinTitle">Mothercare Shop</h2>
+    <p style="color:var(--muted);font-size:0.86rem;margin:4px 0 16px;">Enter access PIN once to unlock</p>
     <form onsubmit="unlockApp(event)">
-      <input id="pinInput" type="password" inputmode="numeric" placeholder="••••" required autofocus />
-      <button class="btn" id="btnUnlock" type="submit">Unlock App</button>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="•••••" required autofocus />
+      <button class="btn" id="btnUnlock" type="submit" style="width:100%;">Unlock App</button>
     </form>
     <div id="pinError"></div>
   </div>
 </div>
 
-<!-- Main App -->
 <div id="appShell" class="hidden">
   <header>
-    <h1>Mothercare Shop</h1>
-    <button onclick="lockApp()">Lock</button>
+    <div class="brand">
+      <img id="headerLogo" alt="Logo" />
+      <h1 id="headerTitle">Mothercare Shop</h1>
+    </div>
+    <div class="header-actions">
+      <button onclick="switchTab('branding')">Brand & Theme</button>
+      <button onclick="lockApp()">Lock</button>
+    </div>
   </header>
 
   <div class="nav">
     <button class="active" data-tab="dashboard" onclick="switchTab('dashboard')">Dashboard</button>
-    <button data-tab="sale" onclick="switchTab('sale')">New Sale</button>
+    <button data-tab="pos" onclick="switchTab('pos')">POS Cart</button>
     <button data-tab="purchase" onclick="switchTab('purchase')">Purchase</button>
     <button data-tab="adjust" onclick="switchTab('adjust')">Stock Adj</button>
     <button data-tab="inventory" onclick="switchTab('inventory')">Inventory</button>
+    <button data-tab="reports" onclick="switchTab('reports')">Reports</button>
+    <button data-tab="branding" onclick="switchTab('branding')">Theme</button>
   </div>
 
   <div class="container">
-    <!-- Dashboard Tab -->
+    <!-- DASHBOARD -->
     <section id="tab-dashboard">
       <div class="card">
-        <div class="filters">
-          <div>
-            <label>Start Date</label>
-            <input type="date" id="filterStart" />
-          </div>
-          <div>
-            <label>End Date</label>
-            <input type="date" id="filterEnd" />
-          </div>
-          <div>
-            <button class="btn" onclick="loadData()" style="margin-bottom:12px;">Apply Filter</button>
-          </div>
+        <div class="row" style="align-items:end;">
+          <div><label>Start Date</label><input type="date" id="filterStart" /></div>
+          <div><label>End Date</label><input type="date" id="filterEnd" /></div>
+          <div><button class="btn" onclick="loadData()" style="width:100%;margin-bottom:10px;">Apply Filter</button></div>
         </div>
       </div>
 
@@ -238,57 +189,75 @@
       </div>
 
       <div class="card">
-        <h2>Payment Method Breakdown</h2>
+        <div class="card-head">
+          <h2>Today's Closeout</h2>
+          <span id="closeoutMeta" class="badge ok">0 receipts</span>
+        </div>
         <div class="grid">
-          <div class="kpi"><div class="label">Cash</div><div class="value" id="payCash">GH₵0.00</div></div>
-          <div class="kpi"><div class="label">MoMo</div><div class="value" id="payMoMo">GH₵0.00</div></div>
-          <div class="kpi"><div class="label">Card</div><div class="value" id="payCard">GH₵0.00</div></div>
+          <div class="kpi"><div class="label">Today Revenue</div><div class="value" id="tRev">GH₵0.00</div></div>
+          <div class="kpi"><div class="label">Today Profit</div><div class="value" id="tProf">GH₵0.00</div></div>
+          <div class="kpi"><div class="label">Cash</div><div class="value" id="tCash">GH₵0.00</div></div>
+          <div class="kpi"><div class="label">MoMo</div><div class="value" id="tMoMo">GH₵0.00</div></div>
+          <div class="kpi"><div class="label">Card</div><div class="value" id="tCard">GH₵0.00</div></div>
         </div>
       </div>
 
+      <div class="row">
+        <div class="card">
+          <h2>Low Stock Alerts</h2>
+          <div class="table-wrap">
+            <table><thead><tr><th>SKU</th><th>Item</th><th>Stock</th><th>Min</th></tr></thead><tbody id="lowStockBody"></tbody></table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Expiry Alerts (≤ 60 Days)</h2>
+          <div class="table-wrap">
+            <table><thead><tr><th>SKU</th><th>Item</th><th>Expiry</th><th>Days</th></tr></thead><tbody id="expiryBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POS CART -->
+    <section id="tab-pos" class="hidden">
       <div class="card">
-        <h2>Low Stock Alerts</h2>
+        <h2>Add Item to Receipt</h2>
+        <div class="row">
+          <div><label>Search SKU / Name</label><input id="posSearch" placeholder="e.g. Pampers, 400g" oninput="renderPosSelect()" /></div>
+          <div><label>Category</label><select id="posCat" onchange="renderPosSelect()"><option value="">All Categories</option></select></div>
+        </div>
+        <div class="row">
+          <div><label>Product</label><select id="posSku" onchange="syncPosPrice()"></select></div>
+          <div><label>Qty</label><input type="number" id="posQty" min="1" value="1" /></div>
+          <div><label>Unit Price (GH₵)</label><input type="number" id="posPrice" step="0.01" /></div>
+        </div>
+        <button class="btn secondary" onclick="addToCart()">+ Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Current Receipt Cart</h2>
+          <strong id="cartTotal">Total: GH₵0.00</strong>
+        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>SKU</th><th>Item</th><th>Stock</th><th>Reorder At</th></tr></thead>
-            <tbody id="lowStockBody"><tr><td colspan="4">All stocked up.</td></tr></tbody>
+            <thead><tr><th>SKU</th><th>Item</th><th>Qty</th><th>Price</th><th>Subtotal</th><th></th></tr></thead>
+            <tbody id="cartBody"><tr><td colspan="6">Cart is empty.</td></tr></tbody>
           </table>
         </div>
+        <div class="row" style="margin-top:14px;">
+          <div><label>Date</label><input type="date" id="sDate" /></div>
+          <div><label>Payment</label><select id="sPay"><option>MoMo</option><option>Cash</option><option>Card</option></select></div>
+          <div><label>Cashier</label><input id="sBy" value="Cashier" /></div>
+        </div>
+        <label>Receipt Notes</label>
+        <input id="sNotes" placeholder="Optional customer note" />
+        <label class="check-row"><input type="checkbox" id="allowNegStock" /> Allow sale if stock goes below 0 (manager override)</label>
+        <button class="btn" id="btnCheckout" style="width:100%;" onclick="checkoutCart()">Complete Sale</button>
       </div>
     </section>
 
-    <!-- Sale Tab -->
-    <section id="tab-sale" class="hidden">
-      <div class="card">
-        <h2>Record Sale</h2>
-        <form onsubmit="submitSale(event)">
-          <div class="row">
-            <div><label>Date</label><input type="date" id="sDate" required /></div>
-            <div><label>Product</label><select id="sSku" onchange="fillSalePrice()" required></select></div>
-          </div>
-          <div class="row">
-            <div><label>Qty Sold</label><input type="number" id="sQty" min="1" value="1" required /></div>
-            <div><label>Unit Price (GH₵)</label><input type="number" id="sPrice" step="0.01" required /></div>
-          </div>
-          <div class="row">
-            <div>
-              <label>Payment Method</label>
-              <select id="sPay">
-                <option>MoMo</option>
-                <option>Cash</option>
-                <option>Card</option>
-              </select>
-            </div>
-            <div><label>Cashier / Recorded By</label><input id="sBy" value="Cashier" /></div>
-          </div>
-          <label>Notes</label>
-          <input id="sNotes" placeholder="Optional customer or receipt note" />
-          <button class="btn" id="btnSale" type="submit">Save Sale</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- Purchase Tab -->
+    <!-- PURCHASE -->
     <section id="tab-purchase" class="hidden">
       <div class="card">
         <h2>Record Purchase (Restock)</h2>
@@ -303,14 +272,14 @@
           </div>
           <div class="row">
             <div><label>Supplier</label><input id="pSupplier" required placeholder="Supplier name" /></div>
-            <div><label>Expiry Date (Optional)</label><input type="date" id="pExpiry" /></div>
+            <div><label>Expiry Date</label><input type="date" id="pExpiry" /></div>
           </div>
-          <button class="btn" id="btnPurchase" type="submit">Save Purchase</button>
+          <button class="btn" id="btnPurchase" style="width:100%;" type="submit">Save Purchase</button>
         </form>
       </div>
     </section>
 
-    <!-- Stock Adjustment Tab -->
+    <!-- ADJUSTMENT -->
     <section id="tab-adjust" class="hidden">
       <div class="card">
         <h2>Stock Adjustment / Stock Take</h2>
@@ -320,52 +289,150 @@
             <div><label>Product</label><select id="aSku" required></select></div>
           </div>
           <div class="row">
-            <div>
-              <label>Adjustment Type</label>
-              <select id="aType">
-                <option>Stock Take Adjustment</option>
-                <option>Damaged/Expired</option>
-                <option>Customer Return</option>
-                <option>Opening Stock</option>
-              </select>
-            </div>
-            <div><label>Qty Change (+ in / - out)</label><input type="number" id="aQty" required placeholder="e.g. -2 or +5" /></div>
+            <div><label>Type</label><select id="aType"><option>Stock Take Adjustment</option><option>Damaged/Expired</option><option>Customer Return</option><option>Opening Stock</option></select></div>
+            <div><label>Qty Change (+ in / - out)</label><input type="number" id="aQty" required placeholder="-2 or +5" /></div>
           </div>
           <div class="row">
-            <div><label>Reference ID</label><input id="aRef" placeholder="e.g. ST-2026-12" /></div>
-            <div><label>Unit Cost Override (optional)</label><input type="number" id="aCost" step="0.01" placeholder="Defaults to avg cost" /></div>
+            <div><label>Reference ID</label><input id="aRef" placeholder="ST-2026-12" /></div>
+            <div><label>Unit Cost Override</label><input type="number" id="aCost" step="0.01" placeholder="Defaults to avg cost" /></div>
           </div>
           <label>Notes</label>
           <input id="aNotes" placeholder="Reason for adjustment" />
-          <button class="btn" id="btnAdjust" type="submit">Save Adjustment</button>
+          <button class="btn" id="btnAdjust" style="width:100%;" type="submit">Save Adjustment</button>
         </form>
       </div>
     </section>
 
-    <!-- Inventory Tab -->
+    <!-- INVENTORY & PRODUCTS -->
     <section id="tab-inventory" class="hidden">
       <div class="card">
-        <h2>Current Inventory</h2>
+        <div class="card-head">
+          <h2>Products Catalog</h2>
+          <button class="btn small" onclick="exportCsv('products')">Export CSV</button>
+        </div>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr><th>SKU</th><th>Item</th><th>Variant</th><th>Avg Cost</th><th>Sell Price</th><th>Stock</th><th>Status</th></tr>
-            </thead>
+            <thead><tr><th>SKU</th><th>Item</th><th>Category</th><th>Variant</th><th>Avg Cost</th><th>Sell</th><th>Stock</th><th>Status</th><th></th></tr></thead>
             <tbody id="invBody"></tbody>
           </table>
         </div>
       </div>
 
       <div class="card">
-        <h2>Recent Stock Transactions</h2>
+        <h2 id="prodFormTitle">Add New Product</h2>
+        <form onsubmit="saveProductForm(event)">
+          <div class="row">
+            <div><label>SKU</label><input id="prSku" required placeholder="MC-006" /></div>
+            <div><label>Item Name</label><input id="prName" required placeholder="Baby Bottle" /></div>
+            <div><label>Category</label><input id="prCat" value="Feeding" /></div>
+            <div><label>Variant</label><input id="prVar" placeholder="250ml" /></div>
+          </div>
+          <div class="row">
+            <div><label>Unit Cost</label><input type="number" id="prCost" step="0.01" required /></div>
+            <div><label>Selling Price</label><input type="number" id="prPrice" step="0.01" required /></div>
+            <div><label>Opening Stock</label><input type="number" id="prOpen" value="0" /></div>
+            <div><label>Reorder Level</label><input type="number" id="prReorder" value="5" /></div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn" id="btnProdSave" type="submit">Save Product</button>
+            <button class="btn secondary" type="button" onclick="resetProductForm()">Clear / Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Recent Stock Transactions</h2>
+          <button class="btn small" onclick="exportCsv('txns')">Export CSV</button>
+        </div>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr><th>ID</th><th>Date</th><th>SKU</th><th>Type</th><th>Qty</th><th>Unit Cost</th><th>Run Qty</th><th>Avg Cost</th></tr>
-            </thead>
+            <thead><tr><th>ID</th><th>Date</th><th>SKU</th><th>Type</th><th>Qty</th><th>Unit Cost</th><th>Run Qty</th><th>Avg Cost</th></tr></thead>
             <tbody id="txnBody"></tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="tab-reports" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <h2>Report Filters</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn small" onclick="exportReportCsv()">Export CSV</button>
+            <button class="btn small secondary" onclick="window.print()">Print</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Report Type</label>
+            <select id="repType" onchange="renderReport()">
+              <option value="sales">Sales Report</option>
+              <option value="purchases">Purchases Report</option>
+            </select>
+          </div>
+          <div><label>Start Date</label><input type="date" id="repStart" onchange="renderReport()" /></div>
+          <div><label>End Date</label><input type="date" id="repEnd" onchange="renderReport()" /></div>
+        </div>
+
+        <div class="row">
+          <div><label>Search (SKU / Receipt / Supplier / Notes)</label><input id="repSearch" placeholder="e.g. REC-1001, MC-001, PharmaDist" oninput="renderReport()" /></div>
+          <div id="repPayWrap">
+            <label>Payment Method (Sales)</label>
+            <select id="repPay" onchange="renderReport()">
+              <option value="">All Methods</option>
+              <option>Cash</option>
+              <option>MoMo</option>
+              <option>Card</option>
+            </select>
+          </div>
+          <div id="repSupWrap" class="hidden">
+            <label>Supplier (Purchases)</label>
+            <select id="repSup" onchange="renderReport()">
+              <option value="">All Suppliers</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-bottom:16px;" id="repSummaryGrid"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="repTitle">Sales Report</h2>
+          <span id="repCount" class="badge ok">0 rows</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="repHead"></thead>
+            <tbody id="repBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRANDING & THEME -->
+    <section id="tab-branding" class="hidden">
+      <div class="card">
+        <h2>Business Logo & Name</h2>
+        <img id="logoPreview" class="logo-preview" alt="Preview" />
+        <div class="row">
+          <div><label>Shop Name</label><input id="cfgShopName" placeholder="Mothercare Shop" /></div>
+          <div><label>Upload Logo (PNG/JPG/SVG)</label><input type="file" id="cfgLogoFile" accept="image/*" onchange="handleLogoUpload(event)" /></div>
+        </div>
+        <label>Or Logo Image URL</label>
+        <input id="cfgLogoUrl" placeholder="https://.../logo.png" />
+        <div style="display:flex;gap:10px;">
+          <button class="btn" onclick="saveBranding()">Save Branding</button>
+          <button class="btn secondary" onclick="clearLogo()">Remove Logo</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Color Palette Theme</h2>
+        <div class="swatches" id="paletteSwatches"></div>
       </div>
     </section>
   </div>
@@ -374,11 +441,22 @@
 <div id="toast"></div>
 
 <script>
-  // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BETWEEN THE QUOTES BELOW:
   const API_URL = 'https://script.google.com/macros/s/AKfycbzG-yzaFWWPNUTsc1HO12Givi_NTnziVSkw71ZIG5LymlEExXklbIuJx0qfbybuJSA7/exec';
 
+  const PALETTES = {
+    teal:   { name: 'Teal Mint',   primary: '#0f766e', dark: '#115e59', soft: '#ccfbf1' },
+    rose:   { name: 'Blush Rose',  primary: '#be185d', dark: '#9d174d', soft: '#fce7f3' },
+    sky:    { name: 'Baby Blue',   primary: '#0369a1', dark: '#075985', soft: '#e0f2fe' },
+    plum:   { name: 'Soft Plum',   primary: '#7e22ce', dark: '#6b21a8', soft: '#f3e8ff' },
+    amber:  { name: 'Warm Honey',  primary: '#b45309', dark: '#92400e', soft: '#fef3c7' },
+    slate:  { name: 'Charcoal',    primary: '#334155', dark: '#1e293b', soft: '#e2e8f0' }
+  };
+
   let PIN = sessionStorage.getItem('mc_pin') || '';
-  let STATE = { products: [], dashboard: null, transactions: [] };
+  let STATE = { products: [], dashboard: null, transactions: [], sales: [], purchases: [] };
+  let CART = [];
+  let EDIT_SKU = null;
+  let LAST_REPORT_ROWS = [];
 
   const todayStr = () => new Date().toISOString().split('T')[0];
   const monthStartStr = () => {
@@ -389,39 +467,85 @@
 
   function showToast(msg) {
     const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.style.display = 'block';
+    t.textContent = msg; t.style.display = 'block';
     setTimeout(() => (t.style.display = 'none'), 3000);
+  }
+
+  function applyTheme(key) {
+    const p = PALETTES[key] || PALETTES.teal;
+    document.documentElement.style.setProperty('--primary', p.primary);
+    document.documentElement.style.setProperty('--primary-dark', p.dark);
+    document.documentElement.style.setProperty('--accent-soft', p.soft);
+    localStorage.setItem('mc_palette', key);
+    renderSwatches();
+  }
+
+  function renderSwatches() {
+    const active = localStorage.getItem('mc_palette') || 'teal';
+    document.getElementById('paletteSwatches').innerHTML = Object.entries(PALETTES).map(([k, v]) => `
+      <div class="swatch ${k === active ? 'active' : ''}" onclick="applyTheme('${k}')">
+        <span class="dot" style="background:${v.primary}"></span>${v.name}
+      </div>
+    `).join('');
+  }
+
+  function applyBranding() {
+    const name = localStorage.getItem('mc_shop_name') || 'Mothercare Shop';
+    const logo = localStorage.getItem('mc_logo') || '';
+    document.getElementById('headerTitle').textContent = name;
+    document.getElementById('pinTitle').textContent = name;
+    document.getElementById('cfgShopName').value = name;
+    document.getElementById('cfgLogoUrl').value = logo.startsWith('data:') ? '' : logo;
+    ['headerLogo', 'pinLogo', 'logoPreview'].forEach(id => {
+      const el = document.getElementById(id);
+      if (logo) { el.src = logo; el.style.display = id === 'logoPreview' ? 'block' : 'inline-block'; }
+      else { el.style.display = 'none'; }
+    });
+  }
+
+  function handleLogoUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      localStorage.setItem('mc_logo', reader.result);
+      applyBranding();
+      showToast('Logo updated');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveBranding() {
+    const name = document.getElementById('cfgShopName').value.trim() || 'Mothercare Shop';
+    const url = document.getElementById('cfgLogoUrl').value.trim();
+    localStorage.setItem('mc_shop_name', name);
+    if (url) localStorage.setItem('mc_logo', url);
+    applyBranding();
+    showToast('Branding saved');
+  }
+
+  function clearLogo() {
+    localStorage.removeItem('mc_logo');
+    applyBranding();
+    showToast('Logo removed');
   }
 
   function switchTab(tab) {
     document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-    ['dashboard', 'sale', 'purchase', 'adjust', 'inventory'].forEach(id => {
+    ['dashboard', 'pos', 'purchase', 'adjust', 'inventory', 'reports', 'branding'].forEach(id => {
       document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
     });
   }
 
   async function unlockApp(e) {
     if (e) e.preventDefault();
-    const enteredPin = document.getElementById('pinInput').value.trim();
+    const entered = document.getElementById('pinInput').value.trim();
     const errEl = document.getElementById('pinError');
     const btn = document.getElementById('btnUnlock');
-
-    if (!API_URL || API_URL.includes('PASTE_YOUR_WEB_APP_URL_HERE')) {
-      errEl.textContent = 'Web App URL is not set in index.html yet.';
-      return;
-    }
-
-    errEl.textContent = '';
-    btn.disabled = true;
-    btn.textContent = 'Checking...';
-
-    PIN = enteredPin;
+    errEl.textContent = ''; btn.disabled = true; btn.textContent = 'Checking...';
+    PIN = entered;
     const ok = await loadData(true);
-
-    btn.disabled = false;
-    btn.textContent = 'Unlock App';
-
+    btn.disabled = false; btn.textContent = 'Unlock App';
     if (ok) {
       sessionStorage.setItem('mc_pin', PIN);
       document.getElementById('pinOverlay').classList.add('hidden');
@@ -433,10 +557,8 @@
   }
 
   function lockApp() {
-    PIN = '';
-    sessionStorage.removeItem('mc_pin');
+    PIN = ''; sessionStorage.removeItem('mc_pin');
     document.getElementById('pinInput').value = '';
-    document.getElementById('pinError').textContent = '';
     document.getElementById('appShell').classList.add('hidden');
     document.getElementById('pinOverlay').classList.remove('hidden');
   }
@@ -445,14 +567,10 @@
     const start = document.getElementById('filterStart').value;
     const end = document.getElementById('filterEnd').value;
     const qs = `?action=getBootstrap&pin=${encodeURIComponent(PIN)}&startDate=${encodeURIComponent(start)}&endDate=${encodeURIComponent(end)}`;
-
     try {
       const res = await fetch(API_URL + qs);
       const data = await res.json();
-      if (!data.ok) {
-        if (!silent) showToast(data.error || 'Failed to load data');
-        return false;
-      }
+      if (!data.ok) { if (!silent) showToast(data.error || 'Error'); return false; }
       STATE = data;
       renderAll();
       return true;
@@ -474,62 +592,102 @@
       document.getElementById('kpiSkus').textContent = d.totalSkus;
       document.getElementById('kpiLow').textContent = d.lowStockCount;
 
-      document.getElementById('payCash').textContent = fmt(d.payments.Cash);
-      document.getElementById('payMoMo').textContent = fmt(d.payments.MoMo);
-      document.getElementById('payCard').textContent = fmt(d.payments.Card);
+      const tc = d.todayCloseout || { receipts: 0, revenue: 0, profit: 0, payments: {} };
+      document.getElementById('closeoutMeta').textContent = `${tc.receipts} receipt(s) today`;
+      document.getElementById('tRev').textContent = fmt(tc.revenue);
+      document.getElementById('tProf').textContent = fmt(tc.profit);
+      document.getElementById('tCash').textContent = fmt(tc.payments.Cash);
+      document.getElementById('tMoMo').textContent = fmt(tc.payments.MoMo);
+      document.getElementById('tCard').textContent = fmt(tc.payments.Card);
 
-      const lowBody = document.getElementById('lowStockBody');
-      lowBody.innerHTML = d.lowStockItems.length
+      document.getElementById('lowStockBody').innerHTML = d.lowStockItems.length
         ? d.lowStockItems.map(p => `<tr><td>${p.sku}</td><td>${p.name}</td><td>${p.currentStock}</td><td>${p.reorderLevel}</td></tr>`).join('')
-        : '<tr><td colspan="4">All items above reorder level.</td></tr>';
+        : '<tr><td colspan="4">All stocked up.</td></tr>';
+
+      document.getElementById('expiryBody').innerHTML = (d.expiryAlerts || []).length
+        ? d.expiryAlerts.map(a => `<tr><td>${a.sku}</td><td>${a.name}</td><td>${a.expiryDate}</td><td><span class="badge ${a.daysLeft <= 30 ? 'low' : 'warn'}">${a.daysLeft}d</span></td></tr>`).join('')
+        : '<tr><td colspan="4">No items expiring soon.</td></tr>';
     }
 
-    const opts = STATE.products.map(p => `<option value="${p.sku}">${p.sku} — ${p.name} (${p.variant}) [Stock: ${p.currentStock}]</option>`).join('');
-    ['sSku', 'pSku', 'aSku'].forEach(id => {
-      const el = document.getElementById(id);
-      const prev = el.value;
-      el.innerHTML = opts;
-      if (prev) el.value = prev;
+    const cats = [...new Set(STATE.products.map(p => p.category).filter(Boolean))];
+    const catSel = document.getElementById('posCat');
+    const prevCat = catSel.value;
+    catSel.innerHTML = '<option value="">All Categories</option>' + cats.map(c => `<option>${c}</option>`).join('');
+    catSel.value = prevCat;
+    renderPosSelect();
+
+    const opts = STATE.products.map(p => `<option value="${p.sku}">${p.sku} — ${p.name} (${p.variant}) [${p.currentStock}]</option>`).join('');
+    ['pSku', 'aSku'].forEach(id => {
+      const el = document.getElementById(id); const prev = el.value;
+      el.innerHTML = opts; if (prev) el.value = prev;
     });
-    fillSalePrice();
     fillPurchaseCost();
 
     document.getElementById('invBody').innerHTML = STATE.products.map(p => `
       <tr>
-        <td>${p.sku}</td>
-        <td>${p.name}</td>
-        <td>${p.variant}</td>
-        <td>${fmt(p.currentAvgCost)}</td>
-        <td>${fmt(p.sellingPrice)}</td>
+        <td>${p.sku}</td><td>${p.name}</td><td>${p.category}</td><td>${p.variant}</td>
+        <td>${fmt(p.currentAvgCost)}</td><td>${fmt(p.sellingPrice)}</td>
         <td><strong>${p.currentStock}</strong></td>
         <td><span class="badge ${p.status === 'Low Stock' ? 'low' : 'ok'}">${p.status}</span></td>
+        <td><button class="btn small secondary" onclick="editProduct('${p.sku}')">Edit</button></td>
       </tr>
     `).join('');
 
     document.getElementById('txnBody').innerHTML = (STATE.transactions || []).map(t => `
       <tr>
-        <td>${t['Transaction ID'] || ''}</td>
-        <td>${t['Date'] || ''}</td>
-        <td>${t['SKU'] || ''}</td>
-        <td>${t['Transaction Type'] || ''}</td>
-        <td>${t['Qty Change'] ?? ''}</td>
-        <td>${fmt(t['Unit Cost'])}</td>
-        <td>${t['Running Qty'] ?? ''}</td>
-        <td>${fmt(t['Running Avg Cost'])}</td>
+        <td>${t['Transaction ID'] || ''}</td><td>${t['Date'] || ''}</td><td>${t['SKU'] || ''}</td>
+        <td>${t['Transaction Type'] || ''}</td><td>${t['Qty Change'] ?? ''}</td>
+        <td>${fmt(t['Unit Cost'])}</td><td>${t['Running Qty'] ?? ''}</td><td>${fmt(t['Running Avg Cost'])}</td>
       </tr>
     `).join('');
+
+    syncReportFilterOptions();
+    renderReport();
   }
 
-  function fillSalePrice() {
-    const sku = document.getElementById('sSku').value;
-    const p = STATE.products.find(x => x.sku === sku);
-    if (p) document.getElementById('sPrice').value = p.sellingPrice;
+  function renderPosSelect() {
+    const q = (document.getElementById('posSearch').value || '').toLowerCase();
+    const cat = document.getElementById('posCat').value;
+    const filtered = STATE.products.filter(p =>
+      (!cat || p.category === cat) &&
+      (!q || p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.variant.toLowerCase().includes(q))
+    );
+    const sel = document.getElementById('posSku');
+    sel.innerHTML = filtered.map(p => `<option value="${p.sku}">${p.sku} — ${p.name} (${p.variant}) [Stock: ${p.currentStock}]</option>`).join('');
+    syncPosPrice();
   }
 
-  function fillPurchaseCost() {
-    const sku = document.getElementById('pSku').value;
-    const p = STATE.products.find(x => x.sku === sku);
-    if (p) document.getElementById('pCost').value = p.currentAvgCost || p.unitCost;
+  function syncPosPrice() {
+    const p = STATE.products.find(x => x.sku === document.getElementById('posSku').value);
+    if (p) document.getElementById('posPrice').value = p.sellingPrice;
+  }
+
+  function addToCart() {
+    const sku = document.getElementById('posSku').value;
+    const prod = STATE.products.find(x => x.sku === sku);
+    if (!prod) return;
+    const qty = Math.max(1, Number(document.getElementById('posQty').value) || 1);
+    const unitPrice = Number(document.getElementById('posPrice').value) || prod.sellingPrice;
+    CART.push({ sku, name: prod.name, qty, unitPrice });
+    renderCart();
+  }
+
+  function removeCartItem(i) { CART.splice(i, 1); renderCart(); }
+
+  function renderCart() {
+    const body = document.getElementById('cartBody');
+    if (!CART.length) {
+      body.innerHTML = '<tr><td colspan="6">Cart is empty.</td></tr>';
+      document.getElementById('cartTotal').textContent = 'Total: GH₵0.00';
+      return;
+    }
+    let total = 0;
+    body.innerHTML = CART.map((item, i) => {
+      const sub = item.qty * item.unitPrice;
+      total += sub;
+      return `<tr><td>${item.sku}</td><td>${item.name}</td><td>${item.qty}</td><td>${fmt(item.unitPrice)}</td><td>${fmt(sub)}</td><td><button class="btn small secondary" onclick="removeCartItem(${i})">✕</button></td></tr>`;
+    }).join('');
+    document.getElementById('cartTotal').textContent = 'Total: ' + fmt(total);
   }
 
   async function postAction(action, payload, btnId) {
@@ -542,7 +700,7 @@
         body: JSON.stringify({ pin: PIN, action, payload })
       });
       const data = await res.json();
-      if (!data.ok) return showToast(data.error || 'Action failed');
+      if (!data.ok) { showToast(data.error || 'Failed'); return false; }
       showToast(data.message || 'Saved!');
       await loadData();
       return true;
@@ -554,18 +712,22 @@
     }
   }
 
-  async function submitSale(e) {
-    e.preventDefault();
-    const ok = await postAction('recordSale', {
+  async function checkoutCart() {
+    if (!CART.length) return showToast('Add at least one item to cart');
+    const ok = await postAction('recordCartSale', {
       date: document.getElementById('sDate').value,
-      sku: document.getElementById('sSku').value,
-      qty: Number(document.getElementById('sQty').value),
-      unitPrice: Number(document.getElementById('sPrice').value),
       paymentMethod: document.getElementById('sPay').value,
       recordedBy: document.getElementById('sBy').value,
-      notes: document.getElementById('sNotes').value
-    }, 'btnSale');
-    if (ok) { document.getElementById('sQty').value = 1; document.getElementById('sNotes').value = ''; }
+      notes: document.getElementById('sNotes').value,
+      allowNegativeStock: document.getElementById('allowNegStock').checked,
+      items: CART
+    }, 'btnCheckout');
+    if (ok) { CART = []; renderCart(); document.getElementById('sNotes').value = ''; }
+  }
+
+  function fillPurchaseCost() {
+    const p = STATE.products.find(x => x.sku === document.getElementById('pSku').value);
+    if (p) document.getElementById('pCost').value = p.currentAvgCost || p.unitCost;
   }
 
   async function submitPurchase(e) {
@@ -592,20 +754,184 @@
       unitCost: document.getElementById('aCost').value,
       notes: document.getElementById('aNotes').value
     }, 'btnAdjust');
-    if (ok) {
-      document.getElementById('aQty').value = '';
-      document.getElementById('aRef').value = '';
-      document.getElementById('aCost').value = '';
-      document.getElementById('aNotes').value = '';
+    if (ok) { document.getElementById('aQty').value = ''; document.getElementById('aNotes').value = ''; }
+  }
+
+  function editProduct(sku) {
+    const p = STATE.products.find(x => x.sku === sku);
+    if (!p) return;
+    EDIT_SKU = sku;
+    document.getElementById('prodFormTitle').textContent = `Edit Product (${sku})`;
+    document.getElementById('prSku').value = p.sku; document.getElementById('prSku').disabled = true;
+    document.getElementById('prName').value = p.name;
+    document.getElementById('prCat').value = p.category;
+    document.getElementById('prVar').value = p.variant;
+    document.getElementById('prCost').value = p.unitCost;
+    document.getElementById('prPrice').value = p.sellingPrice;
+    document.getElementById('prOpen').value = p.openingStock; document.getElementById('prOpen').disabled = true;
+    document.getElementById('prReorder').value = p.reorderLevel;
+  }
+
+  function resetProductForm() {
+    EDIT_SKU = null;
+    document.getElementById('prodFormTitle').textContent = 'Add New Product';
+    ['prSku', 'prOpen'].forEach(id => { document.getElementById(id).disabled = false; document.getElementById(id).value = id === 'prOpen' ? '0' : ''; });
+    ['prName', 'prVar', 'prCost', 'prPrice'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('prReorder').value = '5';
+  }
+
+  async function saveProductForm(e) {
+    e.preventDefault();
+    const payload = {
+      sku: document.getElementById('prSku').value.trim(),
+      name: document.getElementById('prName').value.trim(),
+      category: document.getElementById('prCat').value.trim(),
+      variant: document.getElementById('prVar').value.trim(),
+      unitCost: Number(document.getElementById('prCost').value),
+      sellingPrice: Number(document.getElementById('prPrice').value),
+      openingStock: Number(document.getElementById('prOpen').value),
+      reorderLevel: Number(document.getElementById('prReorder').value)
+    };
+    const ok = await postAction(EDIT_SKU ? 'updateProduct' : 'addProduct', payload, 'btnProdSave');
+    if (ok) resetProductForm();
+  }
+
+  function syncReportFilterOptions() {
+    const supSel = document.getElementById('repSup');
+    const prevSup = supSel.value;
+    const suppliers = [...new Set((STATE.purchases || []).map(r => String(r['Supplier'] || '').trim()).filter(Boolean))].sort();
+    supSel.innerHTML = '<option value="">All Suppliers</option>' + suppliers.map(s => `<option>${s}</option>`).join('');
+    supSel.value = prevSup;
+  }
+
+  function inDateRange(dateStr, start, end) {
+    if (!dateStr) return false;
+    const d = String(dateStr).slice(0, 10);
+    if (start && d < start) return false;
+    if (end && d > end) return false;
+    return true;
+  }
+
+  function renderReport() {
+    const type = document.getElementById('repType').value;
+    const start = document.getElementById('repStart').value;
+    const end = document.getElementById('repEnd').value;
+    const q = (document.getElementById('repSearch').value || '').trim().toLowerCase();
+    const pay = document.getElementById('repPay').value;
+    const sup = document.getElementById('repSup').value;
+
+    document.getElementById('repPayWrap').classList.toggle('hidden', type !== 'sales');
+    document.getElementById('repSupWrap').classList.toggle('hidden', type !== 'purchases');
+
+    const summaryEl = document.getElementById('repSummaryGrid');
+    const headEl = document.getElementById('repHead');
+    const bodyEl = document.getElementById('repBody');
+
+    if (type === 'sales') {
+      document.getElementById('repTitle').textContent = 'Sales Report';
+      const rows = (STATE.sales || []).filter(r => {
+        if (!inDateRange(r['Date'], start, end)) return false;
+        if (pay && String(r['Payment Method'] || '') !== pay) return false;
+        if (q) {
+          const hay = `${r['Receipt ID'] || ''} ${r['SKU'] || ''} ${r['Payment Method'] || ''} ${r['Notes'] || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      LAST_REPORT_ROWS = rows;
+
+      let rev = 0, cogs = 0, profit = 0, qty = 0;
+      rows.forEach(r => {
+        const t = Number(r['Total']) || 0;
+        const c = Number(r['Cost of Sales (COGS)']) || 0;
+        rev += t; cogs += c;
+        profit += (r['Gross Profit'] !== '' && r['Gross Profit'] !== undefined) ? Number(r['Gross Profit']) : (t - c);
+        qty += Number(r['Qty Sold']) || 0;
+      });
+
+      summaryEl.innerHTML = `
+        <div class="kpi accent"><div class="label">Total Revenue</div><div class="value">${fmt(rev)}</div></div>
+        <div class="kpi"><div class="label">Total COGS</div><div class="value">${fmt(cogs)}</div></div>
+        <div class="kpi accent"><div class="label">Gross Profit</div><div class="value">${fmt(profit)}</div></div>
+        <div class="kpi"><div class="label">Units Sold</div><div class="value">${qty}</div></div>
+      `;
+
+      headEl.innerHTML = '<tr><th>Date</th><th>Receipt</th><th>SKU</th><th>Qty</th><th>Price</th><th>Total</th><th>Payment</th><th>Avg Cost</th><th>COGS</th><th>Profit</th></tr>';
+      bodyEl.innerHTML = rows.length ? rows.map(r => `
+        <tr>
+          <td>${r['Date'] || ''}</td><td>${r['Receipt ID'] || ''}</td><td>${r['SKU'] || ''}</td>
+          <td>${r['Qty Sold'] ?? ''}</td><td>${fmt(r['Unit Price'])}</td><td><strong>${fmt(r['Total'])}</strong></td>
+          <td>${r['Payment Method'] || ''}</td><td>${fmt(r['Unit Cost at Sale'])}</td>
+          <td>${fmt(r['Cost of Sales (COGS)'])}</td><td>${fmt(r['Gross Profit'])}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="10">No sales match these filters.</td></tr>';
+      document.getElementById('repCount').textContent = `${rows.length} row(s)`;
+    } else {
+      document.getElementById('repTitle').textContent = 'Purchases Report';
+      const rows = (STATE.purchases || []).filter(r => {
+        if (!inDateRange(r['Date'], start, end)) return false;
+        if (sup && String(r['Supplier'] || '') !== sup) return false;
+        if (q) {
+          const hay = `${r['Supplier'] || ''} ${r['SKU'] || ''} ${r['Expiry Date'] || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      LAST_REPORT_ROWS = rows;
+
+      let spend = 0, qty = 0;
+      rows.forEach(r => { spend += Number(r['Total Cost']) || 0; qty += Number(r['Qty Bought']) || 0; });
+
+      summaryEl.innerHTML = `
+        <div class="kpi accent"><div class="label">Total Spend</div><div class="value">${fmt(spend)}</div></div>
+        <div class="kpi"><div class="label">Units Bought</div><div class="value">${qty}</div></div>
+        <div class="kpi"><div class="label">PO / Entries</div><div class="value">${rows.length}</div></div>
+      `;
+
+      headEl.innerHTML = '<tr><th>Date</th><th>Supplier</th><th>SKU</th><th>Qty</th><th>Unit Cost</th><th>Total Cost</th><th>Expiry</th></tr>';
+      bodyEl.innerHTML = rows.length ? rows.map(r => `
+        <tr>
+          <td>${r['Date'] || ''}</td><td>${r['Supplier'] || ''}</td><td>${r['SKU'] || ''}</td>
+          <td>${r['Qty Bought'] ?? ''}</td><td>${fmt(r['Unit Cost'])}</td><td><strong>${fmt(r['Total Cost'])}</strong></td>
+          <td>${r['Expiry Date'] || ''}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="7">No purchases match these filters.</td></tr>';
+      document.getElementById('repCount').textContent = `${rows.length} row(s)`;
     }
   }
 
-  // Init defaults
+  function exportReportCsv() {
+    if (!LAST_REPORT_ROWS.length) return showToast('No report rows to export');
+    const type = document.getElementById('repType').value;
+    const headers = Object.keys(LAST_REPORT_ROWS[0]);
+    const csv = [headers.join(','), ...LAST_REPORT_ROWS.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `mothercare-${type}-report-${todayStr()}.csv`;
+    a.click();
+  }
+
+  function exportCsv(type) {
+    const rows = type === 'products' ? STATE.products : STATE.transactions;
+    if (!rows || !rows.length) return showToast('Nothing to export');
+    const headers = Object.keys(rows[0]);
+    const csv = [headers.join(','), ...rows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `mothercare-${type}-${todayStr()}.csv`;
+    a.click();
+  }
+
+  applyTheme(localStorage.getItem('mc_palette') || 'teal');
+  applyBranding();
   document.getElementById('filterStart').value = monthStartStr();
   document.getElementById('filterEnd').value = todayStr();
+  document.getElementById('repStart').value = monthStartStr();
+  document.getElementById('repEnd').value = todayStr();
   ['sDate', 'pDate', 'aDate'].forEach(id => document.getElementById(id).value = todayStr());
 
-  // Auto-unlock if already logged in this session
   if (PIN && API_URL && !API_URL.includes('PASTE_YOUR_WEB_APP_URL_HERE')) {
     document.getElementById('pinInput').value = PIN;
     unlockApp();
